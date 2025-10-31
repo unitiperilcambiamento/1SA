@@ -1,132 +1,329 @@
 <!DOCTYPE html>
+
 <html lang="it">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Calendario Materie</title>
+
   <style>
+
     body {
+
       font-family: "Poppins", sans-serif;
+
       background: #f4f6f9;
+
       color: #333;
+
       margin: 0;
+
       padding: 20px;
+
     }
+
     h1 {
+
       text-align: center;
+
       color: #1e3a8a;
+
       margin-bottom: 20px;
+
     }
+
     .materia-select {
+
       display: flex;
+
       justify-content: center;
+
       margin-bottom: 30px;
+
     }
+
     select {
+
       padding: 10px 15px;
+
       font-size: 1em;
+
       border: 1px solid #ccc;
+
       border-radius: 8px;
+
       background: white;
+
       min-width: 200px;
+
     }
+
     .calendar {
+
       display: grid;
+
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
       gap: 20px;
+
       max-width: 1000px;
+
       margin: 0 auto;
+
     }
+
     .card {
+
       background: white;
+
       border-radius: 12px;
+
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
       padding: 20px;
+
       transition: 0.3s;
+
     }
+
     .card:hover {
+
       transform: translateY(-5px);
+
     }
+
     .date {
+
       font-weight: bold;
+
       color: #1e3a8a;
+
       font-size: 1.2em;
+
       margin-bottom: 10px;
+
     }
+
     .students {
+
       margin-top: 10px;
+
       font-size: 0.95em;
+
       line-height: 1.5;
+
     }
+
     .no-calendar {
+
       text-align: center;
+
       color: #777;
+
       font-size: 1.1em;
+
       margin-top: 40px;
+
     }
+
     footer {
+
       text-align: center;
+
       margin-top: 50px;
+
       color: #777;
+
       font-size: 0.9em;
+
     }
+
   </style>
+
 </head>
+
 <body>
+
   <h1>📚 Calendario delle Materie</h1>
+
   <div class="materia-select">
+
     <select id="materia" onchange="mostraCalendario()">
+
       <option value="" disabled selected>Seleziona una materia</option>
+
       <option value="diritto">Diritto</option>
+
       <option value="inglese">Inglese</option>
+
       <option value="matematica">Matematica</option>
-      <option value="economia">Economia</option>
+      
+      <option value="francese">Francese</option>
+
+      
+
     </select>
+
   </div>
+  
+  <div id="calendario-francese" class="calendar" style="display: none;">
+    <div class="card">
+      <div class="date">6 Giovedì</div>
+      <div class="students">
+        Payal, Giulia
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">7 Venerdì</div>
+      <div class="students">
+        Noemi L., Sofia
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">10 Lunedì</div>
+      <div class="students">
+        Khush, Noemi R.
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">13 Giovedì</div>
+      <div class="students">
+        Alessia, Luna
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">14 Venerdì</div>
+      <div class="students">
+        Omy, Noor
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">17 Venerdì</div>
+      <div class="students">
+        Jakaria, Anas
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">20 Giovedì</div>
+      <div class="students">
+        Khadija, Minahal
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">21 Venerdì</div>
+      <div class="students">
+        Zajmina, Aicha
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">24 Lunedì</div>
+      <div class="students">
+        Marianna, Eleonora
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">27 Giovedì</div>
+      <div class="students">
+        Hajera, Ludovica
+      </div>
+    </div>
+    <div class="card">
+      <div class="date">28 Venerdì</div>
+      <div class="students">
+        Vlada, Francesco
+      </div>
+    </div>
+</div>
+
   <!-- Calendario Diritto -->
+
   <div id="calendario-diritto" class="calendar" style="display: none;">
+
     <div class="card">
+
       <div class="date">Mercoledì 29</div>
+
       <div class="students">
-        Omy, Sofia, Noemi L., Minahal
+
+        Omy, Sofia, Noemi L., Minahal, Ludovica
+
       </div>
+
     </div>
+
     <div class="card">
+
       <div class="date">Venerdì 31</div>
+
       <div class="students">
-        Eleonora, Zajimina, Vlada, Aicha, Francesco, Noemi R., Jakaria, Anas
+
+        Eleonora, Minahal, Vlada, Aicha, Noemi R., Jakaria, Anas, (Francesca)
+
       </div>
+
     </div>
+
     <div class="card">
+
       <div class="date">Mercoledì 5</div>
+
       <div class="students">
-        Payal, Khush, Giulia, Ludovica
+
+        Payal, Khush, Giulia, Zajimina
+
       </div>
+
     </div>
+
     <div class="card">
+
       <div class="date">Venerdì 7</div>
+
       <div class="students">
-        Hajera, Alessia, Marianna, Noor, Luna, Khadija
+
+        Hajera, Alessia, Marianna, Noor, Luna, Khadija, Francesco
+
       </div>
+
     </div>
+
   </div>
+
   <!-- Messaggio se non c'è calendario -->
+
   <div id="no-calendar" class="no-calendar" style="display: none;">
+
     ⚠️ Nessun calendario disponibile per questa materia.
+
   </div>
-  <script>
-    function mostraCalendario() {
-      const materia = document.getElementById("materia").value;
-      const calendarioDiritto = document.getElementById("calendario-diritto");
-      const noCalendar = document.getElementById("no-calendar");
-      if (materia === "diritto") {
-        calendarioDiritto.style.display = "grid";
-        noCalendar.style.display = "none";
-      } else {
-        calendarioDiritto.style.display = "none";
-        noCalendar.style.display = "block";
-      }
-    }
-  </script>
+
+<script>
+    function mostraCalendario() {
+        const materia = document.getElementById("materia").value;
+        // Seleziona TUTTI gli elementi con la classe 'calendar'
+        const calendari = document.querySelectorAll(".calendar");
+        const noCalendar = document.getElementById("no-calendar");
+
+        // 1. Nasconde TUTTI i calendari esistenti
+        calendari.forEach(cal => cal.style.display = "none");
+        noCalendar.style.display = "none";
+
+        // 2. Tenta di trovare il calendario con ID corrispondente a "calendario-francese", "calendario-diritto", ecc.
+        const calendarioSelezionato = document.getElementById(`calendario-${materia}`);
+
+        // 3. Mostra il calendario se esiste (es. Diritto o Francese)
+        if (calendarioSelezionato) {
+            calendarioSelezionato.style.display = "grid";
+        } else if (materia !== "") {
+            // Altrimenti, se è selezionata una materia senza calendario (es. Inglese), mostra l'avviso
+            noCalendar.style.display = "block";
+        }
+    }
+</script>
 </body>
+
 </html>
